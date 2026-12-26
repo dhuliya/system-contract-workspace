@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a1f">
+  <title>Contract Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=display" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20261226-10">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div><strong>Contract</strong><small>Workspace</small></div>
+    </div>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+      <button class="nav-item" data-view="systems"><i data-lucide="building-2"></i><span>Systems</span><b id="systemCount">0</b></button>
+      <button class="nav-item" data-view="components"><i data-lucide="boxes"></i><span>Components</span><b id="componentCount">0</b></button>
+      <button class="nav-item" data-view="contracts"><i data-lucide="file-stack"></i><span>Contracts</span><b id="contractCount">0</b></button>
+      <button class="nav-item" data-view="verifications"><i data-lucide="badge-check"></i><span>Verifications</span><b id="verificationCount">0</b></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="profile">
+        <span class="avatar">AS</span>
+        <span><strong>Architecture Team</strong><small>Workspace</small></span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuButton" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <div class="topbar-context">
+        <span id="breadcrumbRoot">Workspace</span>
+        <i data-lucide="chevron-right"></i>
+        <strong id="breadcrumbPage">Overview</strong>
+      </div>
+      <div class="topbar-actions"><select id="systemSelector" class="select-button" aria-label="Select system"><option value="">Not selected</option></select>
+        <button class="icon-button" id="refreshButton" aria-label="Refresh data" title="Refresh"><i data-lucide="refresh-cw"></i></button>
+        <button class="primary-button" id="createButton"><i data-lucide="plus"></i><span>Create</span></button>
+      </div>
+    </header>
+
+    <section class="content" id="content" aria-live="polite"></section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div><small id="drawerEyebrow">Details</small><h2 id="drawerTitle">Item</h2></div>
+      <button class="icon-button" id="closeDrawer" aria-label="Close details"><i data-lucide="x"></i></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div><small id="modalEyebrow">New item</small><h2 id="modalTitle">Create</h2></div>
+        <button class="icon-button" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="modalForm"></form>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/static/app.js?v=20261226-10"></script>
+</body>
+</html>
