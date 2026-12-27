@@ -1,8 +1,42 @@
 # System Contract Workspace
 
-The workspace for system contracts synergic organization between AI and Human for E2E software development and production software systems, including agentic systems and architectural components.
+The workspace for system contracts synergic organization between AI and Human for E2E software development, production software systems including agentic systems.
 
-## Start
+AI-driven development can move quickly while making code, dependencies, services, and integrations harder to control. A contract-driven approach helps teams maintain pace while preserving quality and correctness. It overlaps with spec-driven development and design-by-contract approaches, but extends across all software development layers.
+
+The System Contract Workspace organizes contracts across management, architecture, design, implementation, quality assurance, infrastructure, and operations. It also provides an appropriate control boundary for production agentic systems while preserving the flexibility required for AI-human collaboration.
+
+> [!TIP]
+> **Contributions are welcome.** Fork the repository, create a focused feature or fix branch, run the relevant tests, and submit a pull request or open an issue for discussion.
+
+## Prototype
+
+| Components and relationships | Contracts |
+| --- | --- |
+| ![Prototype components](./docs/prototype-component.png) | ![Prototype contracts](./docs/prototype-contract.png) |
+
+| Relationship graph | Verifications |
+| --- | --- |
+| ![Prototype relationship graph](./docs/prototype-relation.png) | ![Prototype verifications](./docs/prototype-verifications.png) |
+
+## Workspace Features
+
+### Functional features
+
+- Provides an end-to-end workspace for managing system agreement, high-level architectural, low-level design and implementation, quality assurance, infrastructure, performance and security level contracts.
+- Supports versioned components, relationships, contracts, approvals, reviews, and verifications.
+- Offers an interactive browser interface for viewing and managing system information.
+- Enables AI-assisted access to workspace data and operations through MCP and provided AI skills and custom agents.
+
+### Technical features
+
+- REST-based API with an interactive web interface.
+- MongoDB-backed persistence and versioned system contract data.
+- Component relationship graph and graph traversal capabilities.
+- Docker Compose deployment for local development and self-hosted use on-premises or in the cloud.
+- MCP server integration for AI and tool interoperability.
+
+## Quick Start
 
 Run this from the project root:
 
