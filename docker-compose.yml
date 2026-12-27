@@ -1,0 +1,47 @@
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: system_contract_ws
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root_password
+    ports:
+      - "27018:27017"
+    volumes:
+      - ./data/mongo:/data/db
+      - ./backups:/backups
+      - ./db/mongo-init.js:/docker-entrypoint-initdb.d/01-mongo-init.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://contract_app:contract_app_password@mongo:27017/system_contract_ws?authSource=system_contract_ws
+      MONGO_DATABASE: system_contract_ws
+    ports:
+      - "8001:8001"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    restart: unless-stopped
+    environment:
+      CONTRACT_API_BASE_URL: http://api:8001
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8002
+    ports:
+      - "8002:8002"
+    depends_on:
+      - api
